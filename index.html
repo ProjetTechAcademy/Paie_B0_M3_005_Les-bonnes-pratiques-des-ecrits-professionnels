@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B0_M3_005_Les bonnes pratiques des écrits professionnels</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bleu-nuit: #0F172A;
+            --bleu-fonce: #1E293B;
+            --bleu-moyen: #334155;
+            --bleu-clair: #3b82f6;
+            --orange: #f97316;
+            --jaune: #eab308;
+            --rouge: #ef4444;
+            --creme: #F3EFEA;
+            --ecru: #E2E8F0;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bleu-nuit);
+            color: var(--ecru);
+        }
+        .infographic-card {
+            background-color: var(--bleu-fonce);
+            border: 1px solid var(--bleu-moyen);
+            border-radius: 1.5rem;
+            transition: all 0.3s ease-in-out;
+        }
+        .infographic-header {
+            cursor: pointer;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 1.5rem;
+        }
+        .infographic-header:hover {
+            background-color: var(--bleu-moyen);
+        }
+        .infographic-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, padding 0.5s ease-out;
+            padding: 0 1.5rem;
+        }
+        .infographic-content.open {
+           padding-bottom: 1.5rem;
+        }
+        .icon {
+            transition: transform 0.3s ease-in-out;
+        }
+        .icon.open {
+            transform: rotate(180deg);
+        }
+        .rule-title {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        .rule-box {
+            background-color: var(--bleu-nuit);
+            padding: 1.25rem;
+            border-radius: 1rem;
+            margin-top: 1rem;
+            border-left: 4px solid;
+        }
+        .border-blue { border-color: var(--bleu-clair); }
+        .text-blue { color: var(--bleu-clair); }
+        .border-orange { border-color: var(--orange); }
+        .text-orange { color: var(--orange); }
+        .border-yellow { border-color: var(--jaune); }
+        .text-yellow { color: var(--jaune); }
+        .border-red { border-color: var(--rouge); }
+        .text-red { color: var(--rouge); }
+
+        .interactive-tab {
+            display: inline-block;
+            padding: 0.5rem 1.25rem;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 600;
+            background-color: var(--bleu-moyen);
+            color: #cbd5e1;
+            border: 1px solid var(--bleu-moyen);
+        }
+        .interactive-tab:hover {
+            background-color: #475569;
+        }
+        .interactive-tab.active {
+            color: white;
+            border-color: currentColor;
+        }
+        .tab-panel {
+            display: none;
+            margin-top: 1.5rem;
+            animation: fadeIn 0.5s;
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .tab-panel.active {
+            display: block;
+        }
+        .quiz-question {
+            background-color: var(--bleu-nuit);
+            padding: 1.25rem;
+            border-radius: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        .quiz-options label {
+            display: block;
+            background-color: var(--bleu-fonce);
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            margin-top: 0.5rem;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: border-color 0.2s;
+        }
+        .quiz-options label:hover {
+            border-color: #475569;
+        }
+        .quiz-feedback {
+            margin-top: 0.75rem;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: none;
+        }
+        .feedback-correct { background-color: #22c55e20; color: #22c55e; display: block; }
+        .feedback-incorrect { background-color: #ef444420; color: #ef4444; display: block; }
+        
+        .action-button {
+            color: white;
+            font-weight: bold;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        textarea.atelier-input {
+             width: 100%;
+             min-height: 150px;
+             background-color: var(--bleu-moyen);
+             border: 1px solid #475569;
+             border-radius: 0.5rem;
+             padding: 0.75rem;
+             color: var(--creme);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-5xl">
+
+        <header class="text-center mb-12">
+            <h1 class="text-3xl md:text-4xl font-bold text-white">Guide des Bonnes Pratiques des Écrits Professionnels</h1>
+            <p class="text-lg text-slate-400 mt-2">Devenez un communicant expert à l'écrit, en interne comme en externe.</p>
+        </header>
+
+        <div class="space-y-6">
+
+            <!-- Section 1: Écrits Externes -->
+            <div class="infographic-card">
+                <div class="infographic-header" onclick="toggleSection(this)">
+                    <div class="flex items-center space-x-4">
+                        <div class="text-3xl">🌍</div>
+                        <h2 class="text-xl font-semibold text-blue-400">Partie 1 : La Communication Externe (Courriers & E-mails)</h2>
+                    </div>
+                    <svg class="icon w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <div class="infographic-content">
+                    <div class="mt-4 space-x-2">
+                        <button class="interactive-tab active" style="background-color: var(--bleu-clair); border-color: var(--bleu-clair);" onclick="showPanel(event, 'externe-strategie')">Stratégie de Rédaction</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'externe-atelier')">Atelier : Le Courrier de Réclamation</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'externe-quiz')">Quiz Pratique</button>
+                    </div>
+
+                    <div id="externe-strategie" class="tab-panel active">
+                        <div class="rule-box border-blue">
+                            <h3 class="rule-title text-blue-300">Le Plan en 3 Temps : Passé, Présent, Futur</h3>
+                            <p class="text-slate-300">Pour tout courrier ou e-mail formel, cette structure est infaillible pour être clair et efficace.</p>
+                            <ul class="list-disc list-inside text-slate-300 space-y-2 mt-2">
+                                <li><strong>1. Introduction (Le Passé) :</strong> Rappelez le contexte. "Suite à notre entretien du...", "Nous accusons réception de votre courrier du...". Le lecteur sait immédiatement de quoi il s'agit.</li>
+                                <li><strong>2. Développement (Le Présent) :</strong> C'est le cœur du message. Exposez les faits, votre demande, votre argumentation. Soyez factuel et précis. "Nous avons constaté que...", "Nous vous informons de...".</li>
+                                <li><strong>3. Conclusion (Le Futur) :</strong> Indiquez clairement l'action attendue ou la prochaine étape. "En conséquence, nous vous prions de...", "Nous restons à votre disposition pour...".</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div id="externe-atelier" class="tab-panel">
+                        <h3 class="text-lg font-semibold text-slate-200">Atelier : Rédiger un courrier de réclamation efficace</h3>
+                        <p class="text-slate-400 text-sm">Vous avez reçu une livraison non conforme. Rédigez le corps du courrier en suivant la structure Passé-Présent-Futur.</p>
+                        <textarea id="atelier-externe" class="atelier-input mt-4" placeholder="Rédigez ici le corps de votre courrier..."></textarea>
+                        <button class="action-button mt-4 bg-blue-500 hover:bg-blue-400" onclick="checkExterneRedaction()">Voir un exemple de correction</button>
+                        <div id="externe-feedback" class="quiz-feedback mt-2"></div>
+                    </div>
+                    
+                    <div id="externe-quiz" class="tab-panel">
+                         <div class="quiz-question">
+                            <p>1. Quelle est la principale différence de ton entre un courrier formel et un e-mail ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q1-externe" value="a"> Il n'y en a aucune, les règles sont identiques.</label>
+                                <label><input type="radio" name="q1-externe" value="b"> L'e-mail autorise des formules de politesse plus courtes (ex: "Cordialement") et un style souvent plus direct.</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                         <div class="quiz-question">
+                            <p>2. "Pour donner suite à" est une meilleure formulation que "Suite à" en début de courrier car elle est :</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q2-externe" value="a"> Plus moderne et plus rapide à lire.</label>
+                                <label><input type="radio" name="q2-externe" value="b"> Stylistiquement plus correcte et professionnelle.</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                        <button class="action-button bg-blue-500 hover:bg-blue-400" onclick="checkQuiz(this, [{'name': 'q1-externe', 'answer': 'b'},{'name': 'q2-externe', 'answer': 'b'}])">Vérifier</button>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Section 2: Écrits Internes -->
+            <div class="infographic-card">
+                <div class="infographic-header" onclick="toggleSection(this)">
+                    <div class="flex items-center space-x-4">
+                        <div class="text-3xl">🏢</div>
+                        <h2 class="text-xl font-semibold text-orange-400">Partie 2 : La Communication Interne (Notes & Comptes Rendus)</h2>
+                    </div>
+                    <svg class="icon w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <div class="infographic-content">
+                     <div class="mt-4 space-x-2">
+                        <button class="interactive-tab active" style="background-color: var(--orange); border-color: var(--orange);" onclick="showPanel(event, 'interne-canaux')">Le Bon Outil pour le Bon Usage</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'interne-atelier')">Atelier : Le Compte Rendu Actionnable</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'interne-quiz')">Quiz Pratique</button>
+                    </div>
+                    
+                    <div id="interne-canaux" class="tab-panel active">
+                        <div class="rule-box border-orange">
+                            <h3 class="rule-title text-orange-300">Note de service vs. Note d'information vs. Compte rendu</h3>
+                             <ul class="list-disc list-inside text-slate-300 space-y-2 mt-2">
+                                <li><strong>Note de service (Descendante) :</strong> Elle a une valeur quasi-réglementaire. Elle donne un ordre, une directive, une nouvelle procédure à suivre. Le ton est direct et impératif. Elle est souvent numérotée.</li>
+                                <li><strong>Note d'information (Descendante/Latérale) :</strong> Elle transmet une information sans caractère obligatoire. Ex: annonce d'un événement interne, information sur les chèques-vacances. Le ton est informatif.</li>
+                                <li><strong>Compte Rendu (Ascendant/Latéral) :</strong> Il restitue de manière neutre et factuelle les échanges et décisions d'une réunion. Son but est d'informer (notamment les absents) et de formaliser un plan d'action.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div id="interne-atelier" class="tab-panel">
+                        <p class="text-slate-300">Un bon compte rendu ne raconte pas, il acte et planifie. Transformez ces notes brutes en un plan d'action clair.</p>
+                        <div class="rule-box border-orange">
+                            <h4 class="font-semibold">Notes brutes de réunion :</h4>
+                            <p class="text-sm italic text-slate-300">"Sophie a parlé du problème de l'absentéisme. Kevin a dit qu'il pourrait appeler les gens. On a aussi évoqué la nouvelle loi sur la formation, Sophie va organiser un truc. Et puis il manque quelqu'un dans l'équipe, on va embaucher."</p>
+                        </div>
+                        <textarea id="atelier-interne" class="atelier-input mt-4" placeholder="Rédigez un plan d'action structuré (Décision / Action / Responsable / Délai)..."></textarea>
+                        <button class="action-button mt-4 bg-orange-500 hover:bg-orange-400" onclick="checkInterneRedaction()">Voir un exemple de correction</button>
+                        <div id="interne-feedback" class="quiz-feedback mt-2"></div>
+                    </div>
+                     <div id="interne-quiz" class="tab-panel">
+                        <div class="quiz-question">
+                            <p>1. Votre direction impose une nouvelle procédure pour les demandes de congés. Quel document utilisez-vous pour la communiquer officiellement ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q1-interne" value="a"> Une note d'information.</label>
+                                <label><input type="radio" name="q1-interne" value="b"> Une note de service.</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                         <div class="quiz-question">
+                            <p>2. Quelle est la qualité première d'un bon rédacteur de compte rendu ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q2-interne" value="a"> Sa capacité à donner son opinion sur les décisions.</label>
+                                <label><input type="radio" name="q2-interne" value="b"> Sa neutralité et sa capacité à synthétiser les décisions et actions.</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                        <button class="action-button bg-orange-500 hover:bg-orange-400" onclick="checkQuiz(this, [{'name': 'q1-interne', 'answer': 'b'}, {'name': 'q2-interne', 'answer': 'b'}])">Vérifier</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section 3: Quiz Final -->
+            <div class="infographic-card">
+                 <div class="infographic-header" onclick="toggleSection(this)">
+                    <div class="flex items-center space-x-4">
+                        <div class="text-3xl">🏆</div>
+                        <h2 class="text-xl font-semibold text-yellow-400">Partie 3 : Quiz Final de Compétence</h2>
+                    </div>
+                    <svg class="icon w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                 <div class="infographic-content open" style="max-height: fit-content;">
+                    <p class="text-slate-300 pt-4">Testez vos connaissances sur l'ensemble des bonnes pratiques. C'est l'heure de valider votre montée en compétence !</p>
+                    <div class="tab-panel active">
+                        <div class="quiz-question">
+                            <p>1. Un client vous envoie un e-mail pour une question simple. Vous lui répondez par un courrier formel avec la norme AFNOR. Est-ce la bonne pratique ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q1-final" value="a"> Oui, un courrier est toujours plus professionnel.</label>
+                                <label><input type="radio" name="q1-final" value="b"> Non, il faut en général répondre par le même canal. Un e-mail simple et rapide est plus adapté.</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                        <div class="quiz-question">
+                            <p>2. Dans une note de service, quelle est la formulation la plus appropriée ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q2-final" value="a"> "Nous vous serions reconnaissants de bien vouloir considérer..."</label>
+                                <label><input type="radio" name="q2-final" value="b"> "À compter du 1er octobre, la procédure suivante devra être appliquée."</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                        <div class="quiz-question">
+                            <p>3. Quel est l'élément le plus important à inclure dans l'objet d'un e-mail professionnel ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q3-final" value="a"> Un mot-clé précis permettant au destinataire de comprendre immédiatement le sujet et de retrouver l'e-mail.</label>
+                                <label><input type="radio" name="q3-final" value="b"> Une formule de salutation comme "Bonjour".</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                        <div class="quiz-question">
+                            <p>4. La principale différence entre la communication interne ascendante et descendante réside dans :</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q4-final" value="a"> Le niveau de formalité et la relation hiérarchique.</label>
+                                <label><input type="radio" name="q4-final" value="b"> La longueur du message.</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                        <div class="quiz-question">
+                            <p>5. Pour rédiger un compte rendu de réunion, vous devez avant tout être :</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q5-final" value="a"> Rapide, pour le diffuser le plus vite possible.</label>
+                                <label><input type="radio" name="q5-final" value="b"> Factuel, neutre et synthétique.</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                        <button class="action-button bg-yellow-600 hover:bg-yellow-500 mt-4" onclick="checkQuiz(this, [{'name': 'q1-final', 'answer': 'b'}, {'name': 'q2-final', 'answer': 'b'}, {'name': 'q3-final', 'answer': 'a'}, {'name': 'q4-final', 'answer': 'a'}, {'name': 'q5-final', 'answer': 'b'}])">Vérifier mes réponses</button>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+
+        <footer class="text-center mt-16">
+            <p class="text-slate-400">Mathilde Martine PAISLEY - 🔥Énervyx🔥</p>
+        </footer>
+    </div>
+
+    <script>
+        function toggleSection(headerElement) {
+            const content = headerElement.nextElementSibling;
+            const icon = headerElement.querySelector('.icon');
+            const isOpen = content.style.maxHeight;
+            document.querySelectorAll('.infographic-content').forEach(item => {
+                if (item !== content) {
+                    item.style.maxHeight = null;
+                    item.classList.remove('open');
+                    item.previousElementSibling.querySelector('.icon').classList.remove('open');
+                }
+            });
+            if (!isOpen || content.style.maxHeight === '0px') {
+                content.style.maxHeight = content.scrollHeight + "px";
+                content.classList.add('open');
+                icon.classList.add('open');
+            } else {
+                content.style.maxHeight = null;
+                content.classList.remove('open');
+                icon.classList.remove('open');
+            }
+        }
+
+        function showPanel(event, panelId) {
+            const button = event.currentTarget;
+            const cardContent = button.closest('.infographic-content');
+            cardContent.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            cardContent.querySelectorAll('.interactive-tab').forEach(b => {
+                b.classList.remove('active');
+                b.style.backgroundColor = 'var(--bleu-moyen)';
+                b.style.borderColor = 'var(--bleu-moyen)';
+            });
+            document.getElementById(panelId).classList.add('active');
+            button.classList.add('active');
+            const activeColor = {
+                'externe': 'var(--bleu-clair)', 'interne': 'var(--orange)', 'final': 'var(--jaune)'
+            }[panelId.split('-')[0]];
+            button.style.backgroundColor = activeColor;
+            button.style.borderColor = activeColor;
+
+            const content = button.closest('.infographic-content');
+            if(content.style.maxHeight) {
+                 content.style.maxHeight = content.scrollHeight + "px";
+            }
+        }
+        
+        function checkExterneRedaction() {
+            const feedback = document.getElementById('externe-feedback');
+            feedback.innerHTML = `<strong>Exemple de correction :</strong><br>
+            Madame, Monsieur,<br><br>
+            Nous faisons suite à la livraison de notre commande n°12345, réceptionnée ce jour.<br><br>
+            Après vérification, nous avons le regret de vous informer que les articles [Nom de l'article] ne sont pas conformes à notre bon de commande. En effet, [expliquez brièvement le problème].<br><br>
+            En conséquence, nous vous demandons de bien vouloir procéder à un échange dans les meilleurs délais.<br><br>
+            Dans l'attente de votre retour, ...`;
+            feedback.className = 'quiz-feedback feedback-correct';
+        }
+
+         function checkInterneRedaction() {
+            const feedback = document.getElementById('interne-feedback');
+            feedback.innerHTML = `<strong>Exemple de plan d'action :</strong><br>
+            <strong>1. Absentéisme :</strong><br>
+            - Décision : Mettre en place un suivi plus proactif des absences.<br>
+            - Action : Contacter les stagiaires absents dès le début de la demi-journée.<br>
+            - Responsable : Kevin.<br>
+            - Délai : Immédiat.<br><br>
+            <strong>2. Embauche Assistant(e) Pédagogique :</strong><br>
+            - Décision : Recruter un(e) assistant(e) pour soutenir l'équipe.<br>
+            - Action : Lancer le processus de recrutement.<br>
+            - Responsables : Sophie et Kevin.<br>
+            - Délai : À lancer au plus vite.`;
+            feedback.className = 'quiz-feedback feedback-correct';
+        }
+
+        function checkQuiz(button, questions) {
+            questions.forEach(q => {
+                const radios = document.getElementsByName(q.name);
+                const feedbackDiv = radios[0].closest('.quiz-question').querySelector('.quiz-feedback');
+                let selectedValue = null;
+                for (const radio of radios) {
+                    if (radio.checked) { selectedValue = radio.value; break; }
+                }
+                
+                if (!selectedValue) {
+                     feedbackDiv.textContent = 'Veuillez sélectionner une réponse.';
+                     feedbackDiv.className = 'quiz-feedback feedback-incorrect';
+                     return;
+                }
+
+                if (selectedValue === q.answer) {
+                    feedbackDiv.textContent = 'Correct ! ✨ C\'est la bonne approche professionnelle.';
+                    feedbackDiv.className = 'quiz-feedback feedback-correct';
+                } else {
+                    feedbackDiv.textContent = 'Incorrect. Pensez à l\'objectif et au contexte de la communication.';
+                    feedbackDiv.className = 'quiz-feedback feedback-incorrect';
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>
